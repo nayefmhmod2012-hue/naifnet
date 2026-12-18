@@ -1,5 +1,5 @@
 // غيّر رقم الإصدار مع كل تحديث للملفات
-const CACHE = 'naifnet-cards-5.2';
+const CACHE = 'naifnet-cards-5.5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
