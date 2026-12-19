@@ -134,6 +134,11 @@ body:not(:has(dialog[open])) #toasts{top:calc(128px + env(safe-area-inset-top))}
 .locked #head,.locked #main,.locked #nav{visibility:hidden}
 
 .unit{display:grid;grid-template-columns:1fr 130px;gap:8px}.unit input:disabled{opacity:.45}.f .unit select{width:100%}.spec{display:block;margin-top:2px}td .link{min-height:36px;text-align:start}#infoView{font-size:.9375rem}
+
+.today button{text-align:center;padding:4px 6px;min-height:48px;border-inline-start:1px solid var(--line)}.today button:first-child{border:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 7px;color:var(--mute);font-size:.8125rem;font-weight:700}.three .m{display:block;font-size:1.1875rem;color:var(--ink)}.three .good .m{color:var(--ok)}.three .few .m{color:var(--bad)}
+.prog{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:5px}.prog i{display:block;height:100%;background:var(--pri)}
+.cd{font-variant-numeric:tabular-nums;letter-spacing:.03em;text-align:right;font-size:1.0625rem}.st-sold{color:var(--pri)!important;font-weight:700}.st-main{color:var(--ok)!important;font-weight:700}.st-out{color:var(--warn)!important;font-weight:700}
 </style>
 </head>
 <body>
@@ -149,7 +154,7 @@ body:not(:has(dialog[open])) #toasts{top:calc(128px + env(safe-area-inset-top))}
 <script>/* Lucide icons - ISC License */
 const ICONS={"home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "store": "<path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\" /> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" /> <path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\" /> <path d=\"M2 7h20\" /> <path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\" />", "package": "<path d=\"m7.5 4.27 9 5.15\" /> <path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\" /> <path d=\"m3.3 7 8.7 5 8.7-5\" /> <path d=\"M12 22V12\" />", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />", "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\" /> <line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\" /> <line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M14 8H8\" /> <path d=\"M16 12H8\" /> <path d=\"M13 16H8\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "chart": "<path d=\"M3 3v18h18\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "send": "<path d=\"m22 2-7 20-4-9-9-4Z\" /> <path d=\"M22 2 11 13\" />", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"17 8 12 3 7 8\" /> <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "refresh": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "sun": "<path d=\"M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.9 4.9 1.4 1.4\" /> <path d=\"m17.7 17.7 1.4 1.4\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.3 17.7-1.4 1.4\" /> <path d=\"m19.1 4.9-1.4 1.4\" />", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /> <path d=\"M15 18H9\" /> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /> <circle cx=\"17\" cy=\"18\" r=\"2\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" />", "trash": "<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "contact": "<path d=\"M16 18a4 4 0 0 0-8 0\" /> <circle cx=\"12\" cy=\"11\" r=\"3\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <line x1=\"8\" x2=\"8\" y1=\"2\" y2=\"4\" /> <line x1=\"16\" x2=\"16\" y1=\"2\" y2=\"4\" />", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "back": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "finger": "<path d=\"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4\" /> <path d=\"M14 13.12c0 2.38 0 6.38-1 8.88\" /> <path d=\"M17.29 21.02c.12-.6.43-2.3.5-3.02\" /> <path d=\"M2 12a10 10 0 0 1 18-6\" /> <path d=\"M2 16h.01\" /> <path d=\"M21.8 16c.2-2 .131-5.354 0-6\" /> <path d=\"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2\" /> <path d=\"M8.65 22c.21-.66.45-1.32.57-2\" /> <path d=\"M9 6.8a6 6 0 0 1 9 5.2v2\" />", "userplus": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\" /> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" />", "sliders": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /> <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /> <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /> <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /> <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /> <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /> <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /> <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "star": "<polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />", "gift": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" /> <path d=\"M12 8v13\" /> <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" /> <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" />", "chat": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "trend": "<polyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\" /> <polyline points=\"16 17 22 17 22 11\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "eye": "<path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "eyeoff": "<path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\" /> <path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\" /> <path d=\"M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61\" /> <line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\" />", "coins": "<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\" /> <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 16 6 6\" /> <circle cx=\"16\" cy=\"9\" r=\"2.9\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />", "tags": "<path d=\"m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19\" /> <path d=\"M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"6.5\" cy=\"9.5\" r=\".5\" fill=\"currentColor\" />", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" />", "phone2": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />"};
 'use strict';
-const VER = '6.7';
+const VER = '6.8';
 const SRV = '6.6'; // أقل إصدار مطلوب لكود جوجل
 const OWNER = 'نائف محمود الصراري';
 const RIGHTS = `© 2026 ${OWNER} — شبكة نائف نت اللاسلكية. جميع الحقوق محفوظة.`;
@@ -243,9 +248,9 @@ const can = p => p === 'owner' ? owner() : !M.sid || Boolean(M.perms?.[p]);
 const oldServer = (v = SRV) => owner() && M.srv && parseFloat(M.srv) < parseFloat(v);
 const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 const NEED = { topForm: 'top', topPick: 'top', settleForm: 'top', importForm: 'stock', allocForm: 'stock', sellForm: 'sell', custForm: 'sell', payForm: 'sell', custDel: 'sell',
-    ...Object.fromEntries(['catForm', 'catDel', 'clearStock', 'seedForm', 'pointForm', 'invite', 'unlink', 'recall', 'settleDel', 'payDel', 'cancelSale', 'settings', 'tgForm', 'tgReport', 'migrate', 'passForm', 'staff', 'staffForm', 'backup', 'serverUpdate', 'accounts', 'accForm', 'accDel', 'tilesList', 'tileForm', 'tileDel', 'look', 'sayForm', 'appUpdate', 'appPublish', 'appCancel', 'signInfo', 'signSet', 'devices', 'devKick', 'restoreList', 'restoreDo'].map(k => [k, 'owner'])) };
+    ...Object.fromEntries(['catForm', 'catDel', 'clearStock', 'seedForm', 'pointForm', 'invite', 'unlink', 'recall', 'settleDel', 'payDel', 'cancelSale', 'settings', 'tgForm', 'tgReport', 'migrate', 'passForm', 'staff', 'staffForm', 'backup', 'serverUpdate', 'accounts', 'accForm', 'accDel', 'tilesList', 'tileForm', 'tileDel', 'look', 'sayForm', 'appUpdate', 'appPublish', 'appCancel', 'signInfo', 'signSet', 'devices', 'devKick', 'cardsOf', 'restoreList', 'restoreDo'].map(k => [k, 'owner'])) };
 const NEED_F = { top: 'top', reqok: 'top', reqno: 'top' };
-const NEED_GO = { sell: 'sell', credit: 'sell', log: 'owner', panel: 'owner', signups: 'owner' };
+const NEED_GO = { sell: 'sell', credit: 'sell', log: 'owner', panel: 'owner', signups: 'owner', cards: 'owner' };
 const allowed = (a, v) => !isAdmin() || can(a === 'go' ? NEED_GO[v] || '' : NEED[a] || '') || !(a === 'go' ? NEED_GO[v] : NEED[a]);
 function prune(root) {
     if (!M.sid) return;
@@ -517,6 +522,23 @@ const stock = () => cached('stock', () => {
     return out;
 });
 const stockOf = (cat, pid = M.pid) => stock()[pid]?.[cat] || [];
+// لكل فئة: المضاف والمباع والباقي (في المخزن وعند النقاط) والملغى
+const cardStats = () => cached('cstats', () => {
+    const m = {}, row = c => m[c] ??= { added: 0, sold: 0, main: 0, out: 0, void: 0 };
+    if (M.sid) { // الموظف لا تصله الكروت، فتُحسب من الأعداد والمبيعات
+        for (const [p, l] of Object.entries(stock())) for (const [c, a] of Object.entries(l)) row(c)[p === 'main' ? 'main' : 'out'] += a.length;
+        live().forEach(s => row(s.cat).sold++);
+        Object.values(m).forEach(x => { x.added = x.main + x.out + x.sold; });
+        return m;
+    }
+    R.cards.forEach(k => { if (k.del) return; const x = row(k.cat); x.added++; if (k.st === 'sold') x.sold++; else if (k.st === 'void') x.void++; else x[k.point === 'main' ? 'main' : 'out']++; });
+    return m;
+});
+const statOf = id => cardStats()[id] || { added: 0, sold: 0, main: 0, out: 0, void: 0 };
+const cardState = k => k.st === 'sold' ? 'sold' : k.st === 'void' ? 'void' : k.point === 'main' ? 'main' : 'out';
+// وقت الإضافة محفوظ داخل رقم عملية الإضافة
+function addedAt(k) { const t = parseInt(String(k.imp || '').slice(2, 10), 36); return t > 1.7e12 && t < Date.now() + 864e5 ? t : 0; }
+let cardCat = '', cardSt = 'left';
 const stockTotal = pid => Object.values(stock()[pid] || {}).reduce((n, a) => n + a.length, 0);
 const balances = () => cached('bal', () => {
     const m = {};
@@ -734,7 +756,7 @@ function go(t, back) {
 }
 function paintHead() {
     const nav = (isAdmin() ? NAV_ADMIN : NAV_POINT).filter(n => allowed('go', n[0]));
-    const top = nav.some(n => n[0] === tab) ? tab : 'more';
+    const top = tab === 'cards' ? 'stock' : nav.some(n => n[0] === tab) ? tab : 'more';
     $('#nav').innerHTML = nav.map(([id, l, i]) => `<button data-a="go" data-v="${id}" ${id === top ? 'aria-current="page"' : ''}>${ic(i)}<span>${l}</span></button>`).join('');
     $('#title').textContent = net().net || 'شبكة نائف نت اللاسلكية';
     $('#who').textContent = M.sid ? `الإدارة · ${M.perms?.name || ''}` : isAdmin() ? 'الإدارة' : `${mePoint().name} · نقطة ${mePoint().code || ''}`;
@@ -849,8 +871,19 @@ const VIEWS = {
     stock() {
         return `<div class="h"><h1>المخزن الرئيسي</h1><button class="btn sm" data-a="catForm">${ic('plus')}فئة جديدة</button></div>
             ${cats().length ? `<div class="row2"><button class="btn pri" data-a="importForm">${ic('plus')}إضافة كروت</button><button class="btn" data-a="allocForm">${ic('truck')}تسليم لنقطة</button></div>
-            <div class="vouchers">${cats().map(c => voucher(c, stockOf(c.id, 'main').length, `data-a="catInfo" data-v="${esc(c.id)}"`)).join('')}</div>
-            <div class="h"><h2>عند النقاط</h2></div><div class="list">${cats().map(c => `<div class="item"><span><strong>${esc(c.name)}</strong></span><span class="end"><b class="m">${fmt(sum(points(), p => stockOf(c.id, p.id).length))}</b> <small>كرت</small></span></div>`).join('')}</div>` : empty('أضف فئة أولاً، ثم أدخل كروتها.', '<button class="btn pri" data-a="catForm">إضافة فئة</button>')}`;
+            ${(t => `<div class="today"><button data-a="cardsOf" data-v="|all"><span>المضافة</span><b class="m">${fmt(t.added)}</b></button><button data-a="cardsOf" data-v="|sold"><span>المباعة</span><b class="m">${fmt(t.sold)}</b></button><button data-a="cardsOf" data-v="|left"><span>الباقية</span><b class="m">${fmt(t.main + t.out)}</b></button></div>`)(cats().reduce((t, c) => { const x = statOf(c.id); for (const k in t) t[k] += x[k]; return t; }, { added: 0, sold: 0, main: 0, out: 0 }))}
+            <div class="list">${cats().map(c => { const x = statOf(c.id), left = x.main + x.out, pc = x.added ? Math.round(x.sold / x.added * 100) : 0; return `<button class="item scat" data-a="catInfo" data-v="${esc(c.id)}"><span class="grow"><strong>${esc(c.name)}</strong>${c.info ? `<small>${esc(c.info)}</small>` : ''}<span class="three"><span>مضافة <b class="m">${fmt(x.added)}</b></span><span>مباعة <b class="m">${fmt(x.sold)}</b></span><span class="${x.main <= (c.low || 0) ? 'few' : 'good'}">باقية <b class="m">${fmt(left)}</b></span></span><i class="prog" role="img" aria-label="بيع ${pc}%"><i style="width:${pc}%"></i></i><small>الباقي: ${fmt(x.main)} في المخزن${x.out ? `، ${fmt(x.out)} عند النقاط` : ''}${x.void ? ` · ملغاة ${fmt(x.void)}` : ''}</small></span></button>`; }).join('')}</div>
+            <button class="btn wide" data-a="cardsOf" data-v="|all">${ic('search')}عرض أرقام الكروت وحالتها</button>` : empty('أضف فئة أولاً، ثم أدخل كروتها.', '<button class="btn pri" data-a="catForm">إضافة فئة</button>')}`;
+    },
+    cards() {
+        const q = latin(query).trim(), hit = { all: () => true, left: x => x === 'main' || x === 'out', main: x => x === 'main', out: x => x === 'out', sold: x => x === 'sold', void: x => x === 'void' }[cardSt];
+        const all_ = cached('cardsAll', () => [...R.cards.values()].filter(k => !k.del).map(k => ({ k, st: cardState(k), t: k.st === 'sold' ? new Date(R.sales.get(k.sale)?.ts || 0).getTime() : addedAt(k) })).sort((a, b) => b.t - a.t));
+        const l = all_.filter(x => (!cardCat || x.k.cat === cardCat) && hit(x.st) && (!q || x.k.id.slice(2).includes(q)));
+        const name = { main: 'في المخزن', out: 'عند نقطة', sold: 'مباع', void: 'ملغى' };
+        return `<h1>الكروت</h1><label class="f"><span>الفئة</span><select name="ccat"><option value="">كل الفئات</option>${cats().map(c => `<option value="${esc(c.id)}" ${c.id === cardCat ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+            <div class="chips">${[['all', 'المضافة'], ['sold', 'المباعة'], ['left', 'الباقية'], ['main', 'في المخزن'], ['out', 'عند النقاط'], ['void', 'الملغاة']].map(([v, t]) => `<button data-a="cardsSt" data-v="${v}" aria-pressed="${v === cardSt}">${t}</button>`).join('')}</div>${searchBox('رقم الكرت')}
+            <section class="sumline"><span>العدد</span><b class="m">${fmt(l.length)}</b></section>
+            ${l.length ? `<div class="list">${l.slice(0, limitRows).map(({ k, st, t }) => { const sl = st === 'sold' ? R.sales.get(k.sale) : null; return `<${sl ? `button data-a="saleInfo" data-v="${esc(sl.b || sl.id)}"` : 'div'} class="item"><span><strong dir="ltr" class="cd">${esc(k.id.slice(2))}</strong><small>${esc(R.cats.get(k.cat)?.name || 'فئة محذوفة')}${sl ? ` · ${esc(pname(sl.point))}${sl.name || sl.phone ? ' · ' + esc(sl.name || sl.phone) : ''}` : st === 'out' ? ' · ' + esc(pname(k.point)) : ''}</small>${t ? `<small>${sl ? 'بيع' : 'أُضيف'} ${when(t)}</small>` : ''}</span><span class="end"><small class="tag st-${st}">${name[st]}</small></span></${sl ? 'button' : 'div'}>`; }).join('')}</div>${moreBtn(l.length)}` : empty('لا توجد كروت مطابقة.')}`;
     },
     sell() {
         if (!mePoint().active) return empty('هذه النقطة موقوفة. راجع الإدارة.');
@@ -1210,6 +1243,8 @@ const A = {
     sellForm, pointInfo,
     printSale, shareSale,
     copyText: v => copy(v),
+    cardsOf(v) { [cardCat, cardSt] = v.split('|'); closeSheet(); go('cards'); },
+    cardsSt(v) { cardSt = v; limitRows = 50; refresh(); },
     async pdf() {
         const list = shownSales(), label = RANGES.find(x => x[0] === range)[1] + (query ? ` · بحث: ${query}` : '');
         if (list.length > 2000) throw new Error(`العدد ${fmt(list.length)} عملية، والحد 2,000 للملف. اختر فترة أقصر أو استخدم Excel.`);
@@ -1462,9 +1497,9 @@ const A = {
     },
     catInfo(v) {
         const c = R.cats.get(v), l = stockOf(v, 'main');
-        sheet(esc(c.name), `${kv([...(c.info ? [['المواصفات', esc(c.info)]] : []), ['السعر للزبون', money(c.price)], ['سعر النقاط', money(c.pp || c.price)], ['في المخزن', fmt(l.length)], ['عند النقاط', fmt(sum(points(), p => stockOf(v, p.id).length))], ['مباع', fmt(live().filter(s => s.cat === v).length)]])}
+        sheet(esc(c.name), `${kv([...(c.info ? [['المواصفات', esc(c.info)]] : []), ['السعر للزبون', money(c.price)], ['سعر النقاط', money(c.pp || c.price)], ...(x => [['كروت مضافة', fmt(x.added)], ['مباعة', fmt(x.sold)], ['باقية', fmt(x.main + x.out), 'big'], ['منها في المخزن', fmt(x.main)], ['منها عند النقاط', fmt(x.out)], ...(x.void ? [['ملغاة', fmt(x.void)]] : [])])(statOf(v))])}<div class="row3"><button class="btn" data-a="cardsOf" data-v="${esc(v)}|all">كل الكروت</button><button class="btn" data-a="cardsOf" data-v="${esc(v)}|sold">المباعة</button><button class="btn" data-a="cardsOf" data-v="${esc(v)}|left">الباقية</button></div>
             <div class="row2"><button class="btn pri" data-a="importForm" data-v="${esc(v)}">إضافة كروت</button><button class="btn" data-a="catForm" data-v="${esc(v)}">تعديل</button></div>
-            ${M.sid ? '' : `<details><summary>عرض أرقام المخزن (${fmt(l.length)})</summary><p class="codesList" dir="ltr">${l.slice(0, 500).map(k => esc(k.id.slice(2))).join('<br>')}</p></details>`}
+            
             ${l.length ? `<button class="btn danger wide" data-a="clearStock" data-v="${esc(v)}">حذف كروت المخزن لهذه الفئة</button>` : `<button class="btn danger wide" data-a="catDel" data-v="${esc(v)}">حذف الفئة</button>`}`);
     },
     async catDel(v) {
@@ -2009,6 +2044,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
     const t = e.target, file = t.files?.[0];
+    if (t.name === 'ccat') { cardCat = t.value; limitRows = 50; refresh(); return; }
     if (!file) return;
     const text = 'appfile' in t.dataset ? '' : await file.text();
     t.value = '';
