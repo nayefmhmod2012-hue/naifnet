@@ -139,6 +139,9 @@ body:not(:has(dialog[open])) #toasts{top:calc(128px + env(safe-area-inset-top))}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 7px;color:var(--mute);font-size:.8125rem;font-weight:700}.three .m{display:block;font-size:1.1875rem;color:var(--ink)}.three .good .m{color:var(--ok)}.three .few .m{color:var(--bad)}
 .prog{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:5px}.prog i{display:block;height:100%;background:var(--pri)}
 .cd{font-variant-numeric:tabular-nums;letter-spacing:.03em;text-align:right;font-size:1.0625rem}.st-sold{color:var(--pri)!important;font-weight:700}.st-main{color:var(--ok)!important;font-weight:700}.st-out{color:var(--warn)!important;font-weight:700}
+
+.phone .btn{white-space:nowrap}.picked{font-weight:700;color:var(--ok)}.picked:empty{display:none}#book{padding:20px 16px calc(16px + env(safe-area-inset-bottom));overflow:auto}#book[open]{display:grid;gap:12px}#book .item{width:100%;text-align:start}#book input{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--mute);background:var(--card)}
+#book label.btn{cursor:pointer}#book .pad{padding:12px}#book .h{margin:0}
 </style>
 </head>
 <body>
@@ -147,6 +150,7 @@ body:not(:has(dialog[open])) #toasts{top:calc(128px + env(safe-area-inset-top))}
 <nav id="nav" aria-label="التنقل"></nav>
 <dialog id="sheet"></dialog>
 <dialog id="ask"></dialog>
+<dialog id="book" aria-label="أرقام سابقة"></dialog>
 <dialog id="lock" aria-label="قفل التطبيق"></dialog>
 <dialog id="wait" aria-live="polite"><svg viewBox="0 0 92 74" aria-hidden="true"><circle cx="46" cy="64" r="7"/><path class="w1" d="M31 49a21 21 0 0 1 30 0"/><path class="w2" d="M18 35a40 40 0 0 1 56 0"/><path class="w3" d="M5 21a59 59 0 0 1 82 0"/></svg><p></p></dialog>
 <div id="print"></div>
@@ -154,7 +158,7 @@ body:not(:has(dialog[open])) #toasts{top:calc(128px + env(safe-area-inset-top))}
 <script>/* Lucide icons - ISC License */
 const ICONS={"home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "store": "<path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\" /> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" /> <path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\" /> <path d=\"M2 7h20\" /> <path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\" />", "package": "<path d=\"m7.5 4.27 9 5.15\" /> <path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\" /> <path d=\"m3.3 7 8.7 5 8.7-5\" /> <path d=\"M12 22V12\" />", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />", "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\" /> <line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\" /> <line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M14 8H8\" /> <path d=\"M16 12H8\" /> <path d=\"M13 16H8\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "chart": "<path d=\"M3 3v18h18\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "send": "<path d=\"m22 2-7 20-4-9-9-4Z\" /> <path d=\"M22 2 11 13\" />", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"17 8 12 3 7 8\" /> <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "refresh": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "sun": "<path d=\"M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.9 4.9 1.4 1.4\" /> <path d=\"m17.7 17.7 1.4 1.4\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.3 17.7-1.4 1.4\" /> <path d=\"m19.1 4.9-1.4 1.4\" />", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /> <path d=\"M15 18H9\" /> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /> <circle cx=\"17\" cy=\"18\" r=\"2\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" />", "trash": "<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "contact": "<path d=\"M16 18a4 4 0 0 0-8 0\" /> <circle cx=\"12\" cy=\"11\" r=\"3\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <line x1=\"8\" x2=\"8\" y1=\"2\" y2=\"4\" /> <line x1=\"16\" x2=\"16\" y1=\"2\" y2=\"4\" />", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "back": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "finger": "<path d=\"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4\" /> <path d=\"M14 13.12c0 2.38 0 6.38-1 8.88\" /> <path d=\"M17.29 21.02c.12-.6.43-2.3.5-3.02\" /> <path d=\"M2 12a10 10 0 0 1 18-6\" /> <path d=\"M2 16h.01\" /> <path d=\"M21.8 16c.2-2 .131-5.354 0-6\" /> <path d=\"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2\" /> <path d=\"M8.65 22c.21-.66.45-1.32.57-2\" /> <path d=\"M9 6.8a6 6 0 0 1 9 5.2v2\" />", "userplus": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\" /> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" />", "sliders": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /> <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /> <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /> <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /> <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /> <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /> <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /> <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /> <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "star": "<polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />", "gift": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" /> <path d=\"M12 8v13\" /> <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" /> <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" />", "chat": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "trend": "<polyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\" /> <polyline points=\"16 17 22 17 22 11\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "eye": "<path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "eyeoff": "<path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\" /> <path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\" /> <path d=\"M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61\" /> <line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\" />", "coins": "<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\" /> <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 16 6 6\" /> <circle cx=\"16\" cy=\"9\" r=\"2.9\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />", "tags": "<path d=\"m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19\" /> <path d=\"M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"6.5\" cy=\"9.5\" r=\".5\" fill=\"currentColor\" />", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" />", "phone2": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />"};
 'use strict';
-const VER = '6.9';
+const VER = '7.1';
 const SRV = '6.6'; // أقل إصدار مطلوب لكود جوجل
 const OWNER = 'نائف محمود الصراري';
 const RIGHTS = `© 2026 ${OWNER} — شبكة نائف نت اللاسلكية. جميع الحقوق محفوظة.`;
@@ -654,6 +658,116 @@ function ask(title, text, buttons) {
         d.onclose = () => res(val);
     });
 }
+// =====================================================================
+// اختيار رقم الزبون من أسماء الهاتف
+// =====================================================================
+const hasContacts = () => !!navigator.contacts?.select;
+const pickBtn = k => `<button type="button" class="btn ${k}" data-a="contact">${ic('contact')}الأسماء</button>`;
+let picked = null;
+function showPicked() {
+    const e = $('#picked'), p = main.querySelector('[name=sphone]');
+    if (e) e.textContent = picked?.name && p && phoneOf(p.value) === picked.phone ? picked.name : '';
+}
+// أرقام استُخدمت في هذا النظام من قبل: العملاء ثم أحدث المبيعات
+function oldNumbers() {
+    const m = new Map();
+    custs().forEach(c => { const p = phoneOf(c.phone); if (p) m.set(p, c.name || ''); });
+    sales().slice(0, 3000).forEach(s => { const p = phoneOf(s.phone); if (p && (s.point === M.pid) && !m.get(p)) m.set(p, s.name || ''); });
+    return [...m].map(([phone, name]) => ({ phone, name }));
+}
+// الأسماء المستوردة تبقى في هذا الجهاز فقط ولا تُرسل إلى الخادم
+async function savedNames() {
+    const x = await reqP(idb.transaction('kv').objectStore('kv').get('names'));
+    return x && x.pid === M.pid ? x.l.map(([phone, name]) => ({ phone, name })) : [];
+}
+// يقرأ ملف جهات الاتصال VCF (الإصدارات 2.1 و3 و4)
+function parseVcf(text) {
+    const qp = v => { const b = []; for (let i = 0; i < v.length; i++) { if (v[i] === '=' && /^[0-9A-F]{2}$/i.test(v.substr(i + 1, 2))) { b.push(parseInt(v.substr(i + 1, 2), 16)); i += 2; } else b.push(...new TextEncoder().encode(v[i])); } return new TextDecoder().decode(new Uint8Array(b)); };
+    const m = new Map();
+    const lines = text.replace(/\r\n?/g, '\n').replace(/\n[ \t]/g, '').split('\n');
+    let name = '', alt = '', tels = [];
+    for (let i = 0; i < lines.length; i++) {
+        const c = lines[i].indexOf(':');
+        if (c < 0) continue;
+        const head = lines[i].slice(0, c).toUpperCase(), key = head.split(';')[0].replace(/^.*\./, '');
+        if (key === 'BEGIN') { name = alt = ''; tels = []; continue; }
+        if (key === 'END') {
+            const n = (name || alt).trim().slice(0, 80);
+            tels.forEach(t => { const p = phoneOf(t); if (p.length >= 6 && p.length <= 15 && !m.get(p)) m.set(p, n); });
+            continue;
+        }
+        if (key !== 'FN' && key !== 'N' && key !== 'TEL') continue;
+        let v = lines[i].slice(c + 1);
+        if (head.includes('QUOTED-PRINTABLE')) { while (v.endsWith('=') && i + 1 < lines.length) v = v.slice(0, -1) + lines[++i]; v = qp(v); }
+        if (key === 'TEL') tels.push(v.replace(/^tel:/i, ''));
+        else if (key === 'FN') name = v.replace(/\\([,;\\])/g, '$1');
+        else { const p = v.split(';'); alt = [p[1], p[2], p[0]].filter(Boolean).join(' ').replace(/\\([,;\\])/g, '$1'); }
+    }
+    return [...m].map(([phone, n]) => ({ phone, name: n }));
+}
+async function pickContact() {
+    const names = await savedNames();
+    return names.length ? book('', names) : nativePick();
+}
+async function nativePick() {
+    const help = ' استورد أسماءك من ملف مرة واحدة، وستظهر هنا دائمًا.';
+    if (!hasContacts()) return book('هذا المتصفح لا يفتح أسماء الهاتف.' + help, await savedNames());
+    let l;
+    try { l = await navigator.contacts.select(['name', 'tel'], { multiple: false }); }
+    catch (e) { return book('لم تفتح أسماء الهاتف.' + help, await savedNames()); }
+    const c = l?.[0];
+    if (!c) return book('لم يصل أي اسم من الهاتف. إذا ظهرت القائمة فارغة،' + help, await savedNames());
+    const name = (c.name?.[0] || '').trim().slice(0, 80), tels = [...new Set((c.tel || []).map(phoneOf).filter(Boolean))];
+    if (!tels.length) throw new Error('هذا الاسم ليس له رقم محفوظ');
+    const phone = tels.length === 1 ? tels[0] : await ask(name || 'اختر الرقم', 'لهذا الاسم أكثر من رقم. اختر واحدًا.', tels.slice(0, 8).map(t => ({ l: t, v: t, k: '' })));
+    return phone ? { phone, name } : null;
+}
+const plain = t => latin(t).toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064b-\u0652\u0640]/g, '');
+// قائمة الأسماء داخل التطبيق: المستوردة مع الأرقام التي بيع لها من قبل
+function book(why, names) {
+    const d = $('#book');
+    let all = [], q = '';
+    const build = () => {
+        const m = new Map(names.map(x => [x.phone, x.name]));
+        oldNumbers().forEach(x => { if (!m.get(x.phone)) m.set(x.phone, x.name); });
+        all = [...m].map(([phone, name]) => ({ phone, name, k: plain(name) })).sort((a, b) => !a.name - !b.name || a.name.localeCompare(b.name, 'ar'));
+    };
+    const rows = () => {
+        const k = plain(q), n = phoneOf(q), hit = all.filter(x => !q || x.k.includes(k) || (n && x.phone.includes(n)));
+        return hit.length ? hit.slice(0, 80).map(x => `<button type="button" class="item" data-p="${esc(x.phone)}"><span class="grow"><strong>${esc(x.name || 'بدون اسم')}</strong><small dir="ltr">${esc(x.phone)}</small></span></button>`).join('') + (hit.length > 80 ? `<p class="muted pad">يظهر 80 من ${fmt(hit.length)}. اكتب في البحث للوصول إلى البقية.</p>` : '') : `<p class="empty">${all.length ? 'لا يوجد اسم أو رقم مطابق.' : 'لا توجد أسماء بعد.'}</p>`;
+    };
+    const draw = () => {
+        build();
+        d.innerHTML = `<div class="h"><h2>اختر الاسم</h2><button type="button" class="icon" data-p="" aria-label="إغلاق">${ic('x')}</button></div>${why ? `<p class="note">${ic('info')}<span>${esc(why)}</span></p>` : ''}${all.length > 5 ? '<input type="search" aria-label="بحث بالاسم أو الرقم" placeholder="بحث بالاسم أو الرقم">' : ''}<div class="list">${rows()}</div><label class="btn wide ${names.length ? '' : 'pri'}">${ic('upload')}${names.length ? 'تحديث الأسماء من ملف' : 'استيراد الأسماء من ملف'}<input type="file" hidden></label>${names.length ? '' : '<details><summary>كيف أحصل على الملف؟</summary><p>افتح تطبيق جهات الاتصال في هاتفك، ثم الإعدادات أو «الإصلاح والإدارة»، ثم «تصدير». سيُحفظ ملف ينتهي بـ vcf، فاختره هنا.</p></details>'}${hasContacts() ? '<button type="button" class="btn wide" data-n>فتح أسماء الهاتف</button>' : ''}<p class="muted">الأسماء تبقى في هذا الجهاز فقط، ولا تُرسل إلى أحد.</p>`;
+    };
+    draw();
+    d.showModal();
+    return new Promise((res, rej) => {
+        let val = null, nat = null;
+        d.oninput = e => { if (e.target.type === 'search') { q = e.target.value.trim(); $('.list', d).innerHTML = rows(); } };
+        d.onchange = async e => {
+            e.stopPropagation();
+            const file = e.target.files?.[0];
+            if (!file) return;
+            try {
+                if (file.size > 60e6) throw new Error('الملف كبير جدًا');
+                const l = parseVcf(await file.text());
+                if (!l.length) throw new Error('لا توجد أسماء في هذا الملف. اختر الملف الذي ينتهي بـ vcf');
+                await tx((r, o, kv) => kv.put({ pid: M.pid, l: l.map(x => [x.phone, x.name]) }, 'names'));
+                names = l; why = ''; q = ''; draw();
+                toast(`أُضيف ${fmt(l.length)} رقم`, 'good');
+            } catch (err) { toast(err.message, 'bad'); e.target.value = ''; }
+        };
+        d.onclick = e => {
+            const b = e.target.closest('[data-p],[data-n]');
+            if (!b) return;
+            if ('n' in b.dataset) nat = nativePick; else val = all.find(x => x.phone === b.dataset.p) || null;
+            d.close();
+            if (nat) { d.onclose = null; nat().then(res, rej); }
+        };
+        d.onclose = () => { if (!nat) res(val && { phone: val.phone, name: val.name }); };
+    });
+}
 // شاشة الانتظار: تظهر إذا طال الاتصال عن لحظة، وتمنع الضغط المكرر
 const waitEl = $('#wait');
 waitEl.addEventListener('cancel', e => e.preventDefault());
@@ -891,7 +1005,7 @@ const VIEWS = {
         live().slice(0, 500).forEach(s => { if (s.point === M.pid) cnt[s.cat] = (cnt[s.cat] || 0) + 1; });
         const list = [...cats()].sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0));
         const recent = groupSales(sales().filter(s => s.point === M.pid).slice(0, 60)).slice(0, 6);
-        return `${prepaid() ? `${cats().length && myBal() < Math.min(...cats().map(unit)) ? `<p class="note bad">${ic('alert')}<span>رصيدك لا يكفي لأي فئة. اشحنه من الشاشة الرئيسية.</span></p>` : ''}` : ''}<div class="phone">${field('رقم هاتف الزبون', 'sphone', 'type="tel" dir="ltr" autocomplete="off" placeholder="777123456"')}${navigator.contacts?.select ? `<button type="button" class="btn pri" data-a="contact" aria-label="من أسماء الهاتف">${ic('contact')}</button>` : ''}</div><div class="qtybar"><span>الكمية</span><div class="qty"><button type="button" data-a="sqty" data-v="-1" aria-label="إنقاص">−</button><input name="sqty" inputmode="numeric" value="1" aria-label="عدد الكروت"><button type="button" data-a="sqty" data-v="1" aria-label="زيادة">+</button></div></div><h2>اختر الفئة</h2>${isAdmin() ? '<p class="muted">البيع من المخزن الرئيسي، ويحتاج اتصالاً.</p>' : ''}
+        return `${prepaid() ? `${cats().length && myBal() < Math.min(...cats().map(unit)) ? `<p class="note bad">${ic('alert')}<span>رصيدك لا يكفي لأي فئة. اشحنه من الشاشة الرئيسية.</span></p>` : ''}` : ''}<div class="phone">${field('رقم هاتف الزبون', 'sphone', 'type="tel" dir="ltr" autocomplete="off" placeholder="777123456"')}${pickBtn('pri')}</div><p id="picked" class="picked" aria-live="polite"></p><div class="qtybar"><span>الكمية</span><div class="qty"><button type="button" data-a="sqty" data-v="-1" aria-label="إنقاص">−</button><input name="sqty" inputmode="numeric" value="1" aria-label="عدد الكروت"><button type="button" data-a="sqty" data-v="1" aria-label="زيادة">+</button></div></div><h2>اختر الفئة</h2>${isAdmin() ? '<p class="muted">البيع من المخزن الرئيسي، ويحتاج اتصالاً.</p>' : ''}
             ${list.length ? `<div class="vouchers">${list.map(c => {
                 const n = stockOf(c.id).length, can = prepaid() ? Math.floor((myBal() + 0.001) / unit(c)) : n;
                 return voucher(c, can, `data-a="sellForm" data-v="${esc(c.id)}" ${can > 0 ? '' : 'disabled'}`, prepaid() ? (can > 0 ? `عليك ${fmt(unit(c))} · رصيدك يكفي ${fmt(can)}` : 'الرصيد لا يكفي') : '');
@@ -1026,13 +1140,14 @@ function sellForm(catId) {
     sheet(esc(c.name), `<form data-f="sell" class="stack">
         <div class="qty"><button type="button" data-a="qty" data-v="-1" aria-label="إنقاص">−</button><input name="n" inputmode="numeric" value="${preN}" aria-label="عدد الكروت"><button type="button" data-a="qty" data-v="1" aria-label="زيادة">+</button><output>${money(c.price)}</output></div>
         ${seg('pay', [['cash', 'نقدي'], ['credit', 'آجل']], 'cash')}
-        <div class="phone">${field('رقم العميل', 'phone', 'type="tel" dir="ltr" autocomplete="off" placeholder="777123456"', pre)}${navigator.contacts?.select ? `<button type="button" class="btn" data-a="contact" aria-label="من أسماء الهاتف">${ic('contact')}</button>` : ''}</div>
+        <div class="phone">${field('رقم العميل', 'phone', 'type="tel" dir="ltr" autocomplete="off" placeholder="777123456"', pre)}${pickBtn('')}</div>
         ${field('اسم العميل', 'name', 'autocomplete="off"', '', 'مطلوب في البيع الآجل')}<div id="sugg" class="list"></div><div id="order"></div>
         ${field('المبلغ المستلم من الزبون', 'cash', 'inputmode="numeric" autocomplete="off"', '', 'اختياري، لحساب الباقي له')}
         <div class="row2"><button class="btn pri" name="how" value="sms">${ic('send')}بيع وإرسال SMS</button><button class="btn" name="how" value="show">بيع وعرض الكرت</button></div></form>`);
     suggest();
     const f = $('[data-f=sell]', sheetEl), known = pre && custs().find(x => phoneOf(x.phone) === phoneOf(pre));
     if (known) { sale.cust = known.id; f.name.value = known.name; suggest(); }
+    else if (pre && picked?.phone === phoneOf(pre)) { f.name.value = picked.name; suggest(); }
 }
 function suggest() {
     const f = $('[data-f=sell]', sheetEl);
@@ -1101,6 +1216,7 @@ function sold(list, how, phone) {
     const p = main.querySelector('[name=sphone]'), n = main.querySelector('[name=sqty]');
     if (p) p.value = '';
     if (n) n.value = 1;
+    picked = null;
     refresh();
     showSale(list, true);
     if (how === 'sms') location.href = smsUrl(phone, saleText(list));
@@ -1446,12 +1562,19 @@ const A = {
     qty(v) { const f = $('[data-f=sell]', sheetEl); f.n.value = Math.max(1, (Math.floor(numIn(f.n.value)) || 1) + Number(v)); suggest(); },
     pickCust(v) { const c = R.custs.get(v), f = $('[data-f=sell]', sheetEl); sale.cust = v; f.phone.value = phoneOf(c.phone); f.name.value = c.name; suggest(); },
     async contact() {
-        const [c] = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+        const c = await pickContact();
         if (!c) return;
-        const f = $('[data-f=sell]', sheetEl);
-        if (!sheetEl.open) { main.querySelector('[name=sphone]').value = phoneOf(c.tel?.[0]); return; }
-        f.phone.value = phoneOf(c.tel?.[0]); f.name.value = c.name?.[0] || '';
-        const known = custs().find(x => phoneOf(x.phone) === f.phone.value);
+        if (!sheetEl.open) {
+            const p = main.querySelector('[name=sphone]');
+            if (p) { p.value = c.phone; picked = c; showPicked(); }
+            return;
+        }
+        const f = $('form', sheetEl);
+        if (!f?.phone) return;
+        f.phone.value = c.phone;
+        if (f.dataset.f !== 'sell') { if (f.dataset.f === 'cust' && !f.name.value.trim()) f.name.value = c.name; return; }
+        f.name.value = c.name;
+        const known = custs().find(x => phoneOf(x.phone) === c.phone);
         known ? A.pickCust(known.id) : suggest();
     },
     saleInfo: v => showSale(sales().filter(s => (s.b || s.id) === v)),
@@ -1465,7 +1588,7 @@ const A = {
     // العملاء
     custForm(v) {
         const c = R.custs.get(v) || {};
-        sheet(v ? 'تعديل العميل' : 'عميل جديد', `<form data-f="cust" class="stack"><input type="hidden" name="cid" value="${esc(v || '')}">${field('الاسم', 'name', 'required', c.name)}${field('رقم الهاتف', 'phone', 'type="tel" dir="ltr" required', c.phone)}${isAdmin() || mePoint().mode !== 'branch' ? field('سقف الدين', 'limit', 'inputmode="numeric"', c.limit || '', 'اتركه فارغًا إن لم يكن له سقف') : ''}${field('ملاحظات', 'notes', '', c.notes)}<button class="btn pri wide">حفظ</button></form>`);
+        sheet(v ? 'تعديل العميل' : 'عميل جديد', `<form data-f="cust" class="stack"><input type="hidden" name="cid" value="${esc(v || '')}">${field('الاسم', 'name', 'required', c.name)}<div class="phone">${field('رقم الهاتف', 'phone', 'type="tel" dir="ltr" required', c.phone)}${pickBtn('')}</div>${isAdmin() || mePoint().mode !== 'branch' ? field('سقف الدين', 'limit', 'inputmode="numeric"', c.limit || '', 'اتركه فارغًا إن لم يكن له سقف') : ''}${field('ملاحظات', 'notes', '', c.notes)}<button class="btn pri wide">حفظ</button></form>`);
     },
     custInfo(v) {
         const c = R.custs.get(v), b = bal(v);
@@ -1532,7 +1655,7 @@ const A = {
     pointForm(v) {
         const p = R.points.get(v) || { mode: 'prepaid', comm: 0, active: true };
         const pin = v ? '' : String(crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000);
-        sheet(v ? 'تعديل النقطة' : 'نقطة جديدة', `<form data-f="point" class="stack"><input type="hidden" name="pid" value="${esc(v || '')}">${field('اسم النقطة أو المحل', 'name', 'required', p.name)}${field('رقم الهاتف', 'phone', 'type="tel" dir="ltr"', p.phone)}
+        sheet(v ? 'تعديل النقطة' : 'نقطة جديدة', `<form data-f="point" class="stack"><input type="hidden" name="pid" value="${esc(v || '')}">${field('اسم النقطة أو المحل', 'name', 'required', p.name)}<div class="phone">${field('رقم الهاتف', 'phone', 'type="tel" dir="ltr"', p.phone)}${pickBtn('')}</div>
             <div class="f"><span>طريقة الحساب</span>${seg('mode', [['prepaid', 'رصيد مسبق'], ['dealer', 'تاجر'], ['branch', 'موظف']], p.mode)}<small>الرصيد المسبق: تشحن للنقطة مبلغًا ويتوقف بيعها عند انتهائه. التاجر يسدد قيمة كل كرت يبيعه ولو باعه آجلاً. الموظف يسلّم النقد الذي استلمه فقط. لا يمكن تغييرها بعد بدء البيع.</small></div>
             ${field('تنبيه عندما يقل الرصيد عن', 'low', 'inputmode="numeric"', p.low ?? 500, 'لنقاط الرصيد المسبق فقط')}
             ${cats().length ? `<details ${Object.keys(p.prices || {}).length ? 'open' : ''}><summary>أسعار خاصة بهذه النقطة</summary><div class="stack">${cats().map(c => `<label class="line"><span><strong>${esc(c.name)}</strong><small>سعر النقاط ${fmt(c.pp || c.price)}</small></span><input name="x:${esc(c.id)}" inputmode="decimal" value="${esc(p.prices?.[c.id] ?? '')}" placeholder="${p.mode === 'branch' ? fmt(c.price) : fmt(c.pp || c.price)}"></label>`).join('')}<small>اترك الخانة فارغة لتطبيق السعر العادي. الموظف يُحسب عليه سعر الزبون ما لم تضع له سعرًا خاصًا. التغيير يسري على المبيعات الجديدة.</small></div></details>` : ''}
@@ -1643,7 +1766,7 @@ const A = {
         keptPush = false; appReady = '';
         await queue(async () => {
             const m = { dev: M.dev, theme: M.theme, url: M.url, code: M.code };
-            await tx((r, o, kv) => { r.clear(); kv.put(m, 'm'); });
+            await tx((r, o, kv) => { r.clear(); kv.put(m, 'm'); kv.delete('names'); });
             await loadAll();
         });
         startMode = 'login'; renderStart();
@@ -2042,6 +2165,7 @@ document.addEventListener('submit', e => {
 document.addEventListener('input', e => {
     const t = e.target;
     if (t.name === 'q') { query = t.value.trim(); limitRows = 50; refresh(); }
+    else if (t.name === 'sphone') showPicked();
     else if (t.name === 'codes') $('#codeCount').textContent = `${fmt(parseCodes(t.value).length)} كرت`;
     else if (t.closest('[data-f=sell]')) suggest();
     else if (t.closest('[data-f=cat]')) showInfo();
