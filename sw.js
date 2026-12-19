@@ -1,5 +1,5 @@
 // نظام بيع الكروت - شبكة نائف نت اللاسلكية - © 2026 نائف محمود الصراري
-const CACHE = 'naifnet-cards-6.4';
+const CACHE = 'naifnet-cards-6.5';
 const OV = 'naifnet-override'; // تحديث مرفوع من لوحة التحكم
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './badge-96.png'];
 const at = p => new URL(p, self.registration.scope).href;
