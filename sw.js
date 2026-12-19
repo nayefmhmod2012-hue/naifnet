@@ -1,5 +1,5 @@
 // نظام بيع الكروت - شبكة نائف نت اللاسلكية - © 2026 نائف محمود الصراري
-const CACHE = 'naifnet-cards-6.8';
+const CACHE = 'naifnet-cards-6.9';
 const OV = 'naifnet-override'; // تحديث مرفوع من لوحة التحكم
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './badge-96.png'];
 const at = p => new URL(p, self.registration.scope).href;
@@ -43,7 +43,9 @@ async function network(req) {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  e.respondWith(e.request.mode === 'navigate' ? override(url).catch(() => null).then(r => r || network(e.request)) : network(e.request));
+  if (/\.apk$/.test(url.pathname)) return; // لا يُخزّن ملف أندرويد
+  const page = e.request.mode === 'navigate' && !/\/download(\.html)?$/.test(url.pathname);
+  e.respondWith(page ? override(url).catch(() => null).then(r => r || network(e.request)) : network(e.request));
 });
 self.addEventListener('message', e => {
   if (e.data === 'boot-ok') e.waitUntil(caches.has(OV).then(y => y && caches.open(OV).then(c => c.delete(at('__boots')))));
