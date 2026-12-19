@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/.well-known/assetlinks.json", "destination": "/assetlinks.json" }
+  ],
+  "headers": [
+    { "source": "/naifnet-cards.apk", "headers": [{ "key": "Content-Type", "value": "application/vnd.android.package-archive" }] }
+  ]
+}

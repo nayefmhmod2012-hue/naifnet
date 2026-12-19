@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.naifnet_lyart.twa",
+        "sha256_cert_fingerprints": ["7C:8C:A0:AC:EA:8A:87:D1:8D:E9:BC:52:B5:C8:9F:BD:1B:D5:EC:CB:ED:48:C2:6F:4F:10:54:AC:1B:1A:73:AB"]
+      }
+    }]
